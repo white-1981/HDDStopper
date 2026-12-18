@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/dev/">
+    <File Path="../AGENTS.md" />
+    <File Path="../README.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Project Path="HDDStopper.Models/HDDStopper.Models.csproj" />
+  <Project Path="HDDStopper.Tests/HDDStopper.Tests.csproj" />
+  <Project Path="HDDStopper.ViewModels/HDDStopper.ViewModels.csproj" />
+  <Project Path="HDDStopper.Views/HDDStopper.Views.csproj" />
+  <Project Path="HDDStopper/HDDStopper.csproj" />
+</Solution>

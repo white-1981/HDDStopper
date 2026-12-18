@@ -1,0 +1,19 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="Theme.Border" Color="#C8C8C8"/>
+    <SolidColorBrush x:Key="Theme.Disabled" Color="#A0A0A0"/>
+    <SolidColorBrush x:Key="Theme.Header" Color="#99F3F3F3"/>
+    <SolidColorBrush x:Key="Theme.Hover" Color="#330078D4"/>
+    <SolidColorBrush x:Key="Theme.Link" Color="#3B82F6"/>
+    <SolidColorBrush x:Key="Theme.LinkIdle" Color="#8FA3C2"/>
+    <SolidColorBrush x:Key="Theme.Pressed" Color="#550078D4"/>
+    <SolidColorBrush x:Key="Theme.Running" Color="#2EAA4A"/>
+    <SolidColorBrush x:Key="Theme.Secondary" Color="#6B6B6B"/>
+    <SolidColorBrush x:Key="Theme.Selected" Color="#660078D4"/>
+    <SolidColorBrush x:Key="Theme.Surface" Color="#B3FFFFFF"/>
+    <SolidColorBrush x:Key="Theme.Text" Color="#1E1E1E"/>
+    <SolidColorBrush x:Key="Theme.Thumb" Color="#C1C1C1"/>
+    <SolidColorBrush x:Key="Theme.Unknown" Color="#E8A317"/>
+    <SolidColorBrush x:Key="Theme.Window" Color="#F0F0F0"/>
+
+</ResourceDictionary>

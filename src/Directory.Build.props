@@ -1,0 +1,15 @@
+<Project>
+
+	<PropertyGroup>
+		<TargetFramework>net48</TargetFramework>
+		<LangVersion>latest</LangVersion>
+		<ProduceReferenceAssembly>true</ProduceReferenceAssembly>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<Authors>white-1981</Authors>
+		<Copyright>сopyright (c) 2026 white-1981</Copyright>
+		<Version>1.0.0</Version>
+	</PropertyGroup>
+
+</Project>

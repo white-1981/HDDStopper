@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<UseWPF>true</UseWPF>
+		<ApplicationIcon>Resources\HDDStopper.ico</ApplicationIcon>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+	</PropertyGroup>
+
+	<!--<Target AfterTargets="AfterBuild;NonWinFodyTarget" Name="CleanReferenceCopyLocalPaths">
+		<Delete Files="@(ReferenceCopyLocalPaths->'$(OutDir)%(DestinationSubDirectory)%(Filename)%(Extension)')" />
+	</Target>-->
+
+	<ItemGroup>
+		<!--<PackageReference Include="Costura.Fody" PrivateAssets="all" />-->
+		<!--<PackageReference Include="Fody" PrivateAssets="all" />-->
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+		<PackageReference Include="Serilog.Extensions.Logging" />
+		<PackageReference Include="Serilog.Sinks.File" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="System.Drawing" />
+		<Reference Include="System.Windows.Forms" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\HDDStopper.Models\HDDStopper.Models.csproj" />
+		<ProjectReference Include="..\HDDStopper.ViewModels\HDDStopper.ViewModels.csproj" />
+		<ProjectReference Include="..\HDDStopper.Views\HDDStopper.Views.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Resource Include="Resources\HDDStopper.ico" />
+		<Resource Include="Resources\Tray\*.ico" />
+	</ItemGroup>
+
+</Project>

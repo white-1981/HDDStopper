@@ -1,0 +1,24 @@
+﻿<Window
+    x:Class="HDDStopper.Views.Windows.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:с="clr-namespace:HDDStopper.Views.Controls"
+    Title="{Binding Title}"
+    Background="{DynamicResource Theme.Window}"
+    Foreground="{DynamicResource Theme.Text}"
+    ResizeMode="CanMinimize"
+    SnapsToDevicePixels="True"
+    UseLayoutRounding="True">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <с:DisksControl Grid.Row="0" Margin="10,20"/>
+        <с:AutomationControl Grid.Row="1" Margin="10,20"/>
+        <с:StatusBarControl Grid.Row="2"/>
+    </Grid>
+
+</Window>
