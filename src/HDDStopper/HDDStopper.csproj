@@ -7,13 +7,13 @@
 		<ApplicationManifest>app.manifest</ApplicationManifest>
 	</PropertyGroup>
 
-	<!--<Target AfterTargets="AfterBuild;NonWinFodyTarget" Name="CleanReferenceCopyLocalPaths">
+	<Target AfterTargets="AfterBuild;NonWinFodyTarget" Name="CleanReferenceCopyLocalPaths">
 		<Delete Files="@(ReferenceCopyLocalPaths->'$(OutDir)%(DestinationSubDirectory)%(Filename)%(Extension)')" />
-	</Target>-->
+	</Target>
 
 	<ItemGroup>
-		<!--<PackageReference Include="Costura.Fody" PrivateAssets="all" />-->
-		<!--<PackageReference Include="Fody" PrivateAssets="all" />-->
+		<PackageReference Include="Costura.Fody" PrivateAssets="all" />
+		<PackageReference Include="Fody" PrivateAssets="all" />
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection" />
 		<PackageReference Include="Serilog.Extensions.Logging" />
 		<PackageReference Include="Serilog.Sinks.File" />

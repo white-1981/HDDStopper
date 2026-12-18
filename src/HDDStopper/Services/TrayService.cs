@@ -6,12 +6,12 @@ using System.Linq;
 using System.Windows.Forms;
 using System.Windows.Threading;
 
-using Microsoft.Extensions.Logging;
-
 using HDDStopper.Models.Constants;
 using HDDStopper.Models.Disks;
 using HDDStopper.ViewModels.Models;
 using HDDStopper.ViewModels.Windows;
+
+using Microsoft.Extensions.Logging;
 
 namespace HDDStopper.Services;
 

@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Windows;
 
-using Microsoft.Extensions.Logging;
-
 using HDDStopper.Models.Configuration;
 using HDDStopper.Models.Constants;
+
+using Microsoft.Extensions.Logging;
 
 namespace HDDStopper.Services;
 

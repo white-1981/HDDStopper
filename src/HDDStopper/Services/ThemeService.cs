@@ -55,7 +55,7 @@ public class ThemeService(
         dictionaries.Add(current);
 
         ApplyPanelOpacity();
-        mainWindow.ApplyBackdrop(isDark);
+        WindowBackdrop.Apply(mainWindow, isDark);
     }
 
     /// <summary>Подменяет альфа-канал полупрозрачных кистей панелей (в словаре темы лежат базовые значения).</summary>

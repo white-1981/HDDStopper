@@ -25,9 +25,9 @@ flowchart TD
 
 ## Внедрение зависимостей (DI)
 
-Каждый слой регистрирует свои типы в собственном методе расширения `ServiceCollectionExtension.cs`. Все сервисы, ViewModel, модели конфигурации и главное окно регистрируются как **синглтоны**.
+Все сервисы, ViewModel, модели конфигурации, главное окно и `AppHost` регистрируются как **синглтоны** напрямую в `App.xaml.cs`.
 
-- Точка входа `App.OnStartup` регистрирует `IMessenger` (`WeakReferenceMessenger.Default`), логирование (`Serilog`), последовательно вызывает `AddModels()`, `AddViewModels()`, `AddViews()` и регистрирует все сервисы с `AppHost`.
+- Точка входа `App.OnStartup` регистрирует `IMessenger` (`WeakReferenceMessenger.Default`), логирование (`Serilog`), модели, ViewModel, `MainWindow`, все сервисы и `AppHost`.
 - При построении контейнера включены проверки `ValidateOnBuild = true` и `ValidateScopes = true`.
 - Для всех классов используется стиль с первичными конструкторами (`class X(ILogger<X> logger, ...)`).
 

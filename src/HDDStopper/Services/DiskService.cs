@@ -7,14 +7,14 @@ using System.Threading.Tasks;
 
 using CommunityToolkit.Mvvm.Messaging;
 
-using Microsoft.Extensions.Logging;
-
-using HDDStopper.Models.Disks;
 using HDDStopper.Models.Constants;
+using HDDStopper.Models.Disks;
 using HDDStopper.ViewModels.Automation;
 using HDDStopper.ViewModels.Messages;
 using HDDStopper.ViewModels.Models;
 using HDDStopper.ViewModels.Windows;
+
+using Microsoft.Extensions.Logging;
 
 namespace HDDStopper.Services;
 
@@ -89,7 +89,8 @@ public class DiskService(
                 var items = mainWindowViewModel.Disks.Items.ToList();
                 var samples = await Task.Run(() => items
                     .Select(x => (State: diskProvider.GetSpinState(x.Info.Number), Activity: diskProvider.GetActivityCount(x.Info.Number)))
-                    .ToList());
+                    .ToList(),
+                    token);
                 for (var i = 0; i < items.Count; i++)
                 {
                     items[i].State = samples[i].State;

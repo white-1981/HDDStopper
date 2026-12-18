@@ -6,19 +6,22 @@ using System.Windows.Threading;
 
 using CommunityToolkit.Mvvm.Messaging;
 
+using HDDStopper.Hosts;
+using HDDStopper.Logger;
+using HDDStopper.Models.Configuration;
+using HDDStopper.Models.Constants;
+using HDDStopper.Models.Disks;
+using HDDStopper.Services;
+using HDDStopper.ViewModels.Automation;
+using HDDStopper.ViewModels.Disks;
+using HDDStopper.ViewModels.Windows;
+using HDDStopper.Views.Windows;
+
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 using Serilog;
 using Serilog.Events;
-
-using HDDStopper.Hosts;
-using HDDStopper.Logger;
-using HDDStopper.Models.Constants;
-using HDDStopper.Models.Extensions;
-using HDDStopper.Services;
-using HDDStopper.ViewModels.Extensions;
-using HDDStopper.Views.Extensions;
 
 namespace HDDStopper;
 
@@ -62,9 +65,15 @@ public partial class App
 
             .AddLogging(b => b.ClearProviders().AddSerilog(dispose: true))
 
-            .AddModels()
-            .AddViewModels()
-            .AddViews()
+            .AddSingleton<DiskProvider>()
+            .AddSingleton<ConfigProvider>()
+            .AddSingleton<Config>()
+
+            .AddSingleton<AutomationViewModel>()
+            .AddSingleton<DisksViewModel>()
+            .AddSingleton<MainWindowViewModel>()
+
+            .AddSingleton<MainWindow>()
 
             .AddSingleton<ConfigService>()
             .AddSingleton<ThemeService>()

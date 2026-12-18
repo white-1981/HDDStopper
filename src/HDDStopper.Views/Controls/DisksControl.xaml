@@ -47,6 +47,7 @@
                 RenderOptions.BitmapScalingMode="HighQuality"
                 Source="/HDDStopper.Views;component/Resources/computer.png"/>
             <ScrollViewer
+                Grid.Column="0"
                 Grid.ColumnSpan="2"
                 VerticalScrollBarVisibility="Auto">
                 <ItemsControl
@@ -94,6 +95,7 @@
                                 </Canvas>
                                 <Ellipse
                                     x:Name="EndDot"
+                                    Grid.Column="0"
                                     Width="8"
                                     Height="8"
                                     Margin="0,0,-4,0"
@@ -129,6 +131,7 @@
                                             IsHitTestVisible="False"
                                             Opacity="0"/>
                                         <Image
+                                            Grid.Column="0"
                                             Width="48"
                                             Height="48"
                                             Margin="0,0,12,0"
@@ -196,12 +199,6 @@
                             </Grid>
                             <DataTemplate.Triggers>
                                 <Trigger SourceName="Card" Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="Link" Property="Stroke" Value="{DynamicResource Theme.Link}"/>
-                                    <Setter TargetName="Link" Property="StrokeThickness" Value="3"/>
-                                    <Setter TargetName="StartDot" Property="Fill" Value="{DynamicResource Theme.Link}"/>
-                                    <Setter TargetName="StartDot" Property="Stroke" Value="{DynamicResource Theme.Link}"/>
-                                    <Setter TargetName="StartDot" Property="StrokeThickness" Value="3"/>
-                                    <Setter TargetName="EndDot" Property="Fill" Value="{DynamicResource Theme.Link}"/>
                                     <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource Theme.Link}"/>
                                     <Setter TargetName="Card" Property="Effect">
                                         <Setter.Value>
@@ -212,21 +209,51 @@
                                                 Color="#3B82F6"/>
                                         </Setter.Value>
                                     </Setter>
+                                    <Setter TargetName="EndDot" Property="Fill" Value="{DynamicResource Theme.Link}"/>
+                                    <Setter TargetName="Link" Property="Stroke" Value="{DynamicResource Theme.Link}"/>
+                                    <Setter TargetName="Link" Property="StrokeThickness" Value="3"/>
+                                    <Setter TargetName="StartDot" Property="Fill" Value="{DynamicResource Theme.Link}"/>
+                                    <Setter TargetName="StartDot" Property="Stroke" Value="{DynamicResource Theme.Link}"/>
+                                    <Setter TargetName="StartDot" Property="StrokeThickness" Value="3"/>
                                     <Trigger.EnterActions>
                                         <BeginStoryboard>
                                             <Storyboard>
-                                                <DoubleAnimation Storyboard.TargetName="HoverBd" Storyboard.TargetProperty="Opacity" To="0.6" Duration="0:0:0.150"/>
-                                                <DoubleAnimation Storyboard.TargetName="CardScale" Storyboard.TargetProperty="ScaleX" To="1.006" Duration="0:0:0.150"/>
-                                                <DoubleAnimation Storyboard.TargetName="CardScale" Storyboard.TargetProperty="ScaleY" To="1.02" Duration="0:0:0.150"/>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="HoverBd"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    To="0.6"
+                                                    Duration="0:0:0.150"/>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="CardScale"
+                                                    Storyboard.TargetProperty="ScaleX"
+                                                    To="1.006"
+                                                    Duration="0:0:0.150"/>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="CardScale"
+                                                    Storyboard.TargetProperty="ScaleY"
+                                                    To="1.02"
+                                                    Duration="0:0:0.150"/>
                                             </Storyboard>
                                         </BeginStoryboard>
                                     </Trigger.EnterActions>
                                     <Trigger.ExitActions>
                                         <BeginStoryboard>
                                             <Storyboard>
-                                                <DoubleAnimation Storyboard.TargetName="HoverBd" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.220"/>
-                                                <DoubleAnimation Storyboard.TargetName="CardScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.220"/>
-                                                <DoubleAnimation Storyboard.TargetName="CardScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.220"/>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="HoverBd"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    To="0"
+                                                    Duration="0:0:0.220"/>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="CardScale"
+                                                    Storyboard.TargetProperty="ScaleX"
+                                                    To="1"
+                                                    Duration="0:0:0.220"/>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="CardScale"
+                                                    Storyboard.TargetProperty="ScaleY"
+                                                    To="1"
+                                                    Duration="0:0:0.220"/>
                                             </Storyboard>
                                         </BeginStoryboard>
                                     </Trigger.ExitActions>

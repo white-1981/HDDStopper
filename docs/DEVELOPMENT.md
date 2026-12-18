@@ -40,7 +40,7 @@ dotnet test src/HDDStopper.slnx
 ## Соглашения по коду
 
 - **Пространства имён:** file-scoped (`namespace HDDStopper.Services;`).
-- **DI и конструкторы:** первичные конструкторы (`class DiskService(ILogger<DiskService> logger, ...)`), регистрация зависимостей цепочкой в `Extensions/ServiceCollectionExtension.cs` каждого проекта (все типы — синглтоны).
+- **DI и конструкторы:** первичные конструкторы (`class DiskService(ILogger<DiskService> logger, ...)`), регистрация зависимостей цепочкой в `App.xaml.cs` (все типы — синглтоны).
 - **Ограничения `net48`:** тип `record` не используется (отсутствует `IsExternalInit` на `.NET Framework 4.8`).
 - **Форматирование:**
   - отступы: табы в `.csproj`/`.props`, 4 пробела в `.cs` и `.xaml`;

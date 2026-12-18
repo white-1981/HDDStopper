@@ -8,12 +8,12 @@ using System.Threading.Tasks;
 
 using CommunityToolkit.Mvvm.Messaging;
 
-using Microsoft.Extensions.Logging;
-
 using HDDStopper.Models.Configuration;
 using HDDStopper.Models.Constants;
 using HDDStopper.ViewModels.Automation;
 using HDDStopper.ViewModels.Messages;
+
+using Microsoft.Extensions.Logging;
 
 namespace HDDStopper.Services;
 

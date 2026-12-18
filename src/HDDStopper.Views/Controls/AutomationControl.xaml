@@ -5,9 +5,9 @@
 
     <UserControl.Resources>
         <Style x:Key="RowStyle" TargetType="ContentControl">
+            <Setter Property="Focusable" Value="False"/>
             <Setter Property="Margin" Value="0,4,0,0"/>
             <Setter Property="Padding" Value="10,6"/>
-            <Setter Property="Focusable" Value="False"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ContentControl">
@@ -36,18 +36,42 @@
                                 <Trigger.EnterActions>
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="HoverBd" Storyboard.TargetProperty="Opacity" To="0.6" Duration="0:0:0.150"/>
-                                            <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleX" To="1.006" Duration="0:0:0.150"/>
-                                            <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleY" To="1.02" Duration="0:0:0.150"/>
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="HoverBd"
+                                                Storyboard.TargetProperty="Opacity"
+                                                To="0.6"
+                                                Duration="0:0:0.150"/>
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="Scale"
+                                                Storyboard.TargetProperty="ScaleX"
+                                                To="1.006"
+                                                Duration="0:0:0.150"/>
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="Scale"
+                                                Storyboard.TargetProperty="ScaleY"
+                                                To="1.02"
+                                                Duration="0:0:0.150"/>
                                         </Storyboard>
                                     </BeginStoryboard>
                                 </Trigger.EnterActions>
                                 <Trigger.ExitActions>
                                     <BeginStoryboard>
                                         <Storyboard>
-                                            <DoubleAnimation Storyboard.TargetName="HoverBd" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.220"/>
-                                            <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.220"/>
-                                            <DoubleAnimation Storyboard.TargetName="Scale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.220"/>
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="HoverBd"
+                                                Storyboard.TargetProperty="Opacity"
+                                                To="0"
+                                                Duration="0:0:0.220"/>
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="Scale"
+                                                Storyboard.TargetProperty="ScaleX"
+                                                To="1"
+                                                Duration="0:0:0.220"/>
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="Scale"
+                                                Storyboard.TargetProperty="ScaleY"
+                                                To="1"
+                                                Duration="0:0:0.220"/>
                                         </Storyboard>
                                     </BeginStoryboard>
                                 </Trigger.ExitActions>
@@ -57,15 +81,46 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <Style x:Key="SwitchRowStyle" TargetType="ToggleButton">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Margin" Value="0,4,0,0"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <ContentControl
+                            Margin="0"
+                            Padding="{TemplateBinding Padding}"
+                            Style="{StaticResource RowStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <ContentPresenter VerticalAlignment="Center"/>
+                                <ToggleButton
+                                    Grid.Column="1"
+                                    Margin="12,0,0,0"
+                                    Focusable="False"
+                                    IsChecked="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
+                                    IsHitTestVisible="False"
+                                    Style="{StaticResource SwitchToggleStyle}"/>
+                            </Grid>
+                        </ContentControl>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <Style x:Key="IconStyle" TargetType="Path">
-            <Setter Property="Width" Value="18"/>
             <Setter Property="Height" Value="18"/>
             <Setter Property="Margin" Value="0,0,10,0"/>
             <Setter Property="Stretch" Value="Uniform"/>
             <Setter Property="Stroke" Value="{DynamicResource Theme.Link}"/>
-            <Setter Property="StrokeThickness" Value="1.6"/>
             <Setter Property="StrokeLineJoin" Value="Round"/>
+            <Setter Property="StrokeThickness" Value="1.6"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Width" Value="18"/>
         </Style>
     </UserControl.Resources>
 
@@ -77,9 +132,7 @@
         CornerRadius="8">
         <StackPanel>
             <StackPanel Orientation="Horizontal">
-                <Path
-                    Data="M12,8.5 A3.5,3.5 0 1 0 12,15.5 A3.5,3.5 0 1 0 12,8.5 M12,2 L12,5 M12,19 L12,22 M2,12 L5,12 M19,12 L22,12 M5,5 L7.1,7.1 M16.9,16.9 L19,19 M5,19 L7.1,16.9 M16.9,7.1 L19,5"
-                    Style="{StaticResource IconStyle}"/>
+                <Path Data="M12,8.5 A3.5,3.5 0 1 0 12,15.5 A3.5,3.5 0 1 0 12,8.5 M12,2 L12,5 M12,19 L12,22 M2,12 L5,12 M19,12 L22,12 M5,5 L7.1,7.1 M16.9,16.9 L19,19 M5,19 L7.1,16.9 M16.9,7.1 L19,5" Style="{StaticResource IconStyle}"/>
                 <TextBlock
                     VerticalAlignment="Center"
                     FontSize="16"
@@ -87,28 +140,20 @@
                     Text="Автоматизация"/>
             </StackPanel>
 
-            <ContentControl Cursor="Hand" MouseLeftButtonUp="OnRowClick" Style="{StaticResource RowStyle}">
+            <ToggleButton IsChecked="{Binding Automation.IsAutoStopEnabled}" Style="{StaticResource SwitchRowStyle}">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition/>
-                        <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <Path
-                        Data="M12,3 A9,9 0 1 0 12,21 A9,9 0 1 0 12,3 M12,7 L12,12 L15.5,14"
-                        Style="{StaticResource IconStyle}"/>
+                    <Path Data="M12,3 A9,9 0 1 0 12,21 A9,9 0 1 0 12,3 M12,7 L12,12 L15.5,14" Style="{StaticResource IconStyle}"/>
                     <TextBlock
                         Grid.Column="1"
                         VerticalAlignment="Center"
                         Text="Автоматически останавливать неиспользуемые диски"
                         TextWrapping="Wrap"/>
-                    <ToggleButton
-                        Grid.Column="2"
-                        Margin="12,0,0,0"
-                        IsChecked="{Binding Automation.IsAutoStopEnabled}"
-                        Style="{StaticResource SwitchToggleStyle}"/>
                 </Grid>
-            </ContentControl>
+            </ToggleButton>
 
             <ContentControl Style="{StaticResource RowStyle}">
                 <Grid>
@@ -117,9 +162,7 @@
                         <ColumnDefinition/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <Path
-                        Data="M12,3 A9,9 0 1 0 12,21 A9,9 0 1 0 12,3 M12,7 L12,12 L15.5,14"
-                        Style="{StaticResource IconStyle}"/>
+                    <Path Data="M12,3 A9,9 0 1 0 12,21 A9,9 0 1 0 12,3 M12,7 L12,12 L15.5,14" Style="{StaticResource IconStyle}"/>
                     <TextBlock
                         Grid.Column="1"
                         VerticalAlignment="Center"
@@ -141,51 +184,38 @@
                     </ComboBox>
                 </Grid>
             </ContentControl>
-            <Border Height="1" Margin="0,10,0,6" Background="{DynamicResource Theme.Border}"/>
+            <Border
+                Height="1"
+                Margin="0,10,0,6"
+                Background="{DynamicResource Theme.Border}"/>
 
-            <ContentControl Cursor="Hand" MouseLeftButtonUp="OnRowClick" Style="{StaticResource RowStyle}">
+            <ToggleButton IsChecked="{Binding Automation.IsStartInTrayEnabled}" Style="{StaticResource SwitchRowStyle}">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition/>
-                        <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <Path
-                        Data="M3,5 L21,5 L21,19 L3,19 Z M3,9 L21,9 M15,13 L18,13"
-                        Style="{StaticResource IconStyle}"/>
+                    <Path Data="M3,5 L21,5 L21,19 L3,19 Z M3,9 L21,9 M15,13 L18,13" Style="{StaticResource IconStyle}"/>
                     <TextBlock
                         Grid.Column="1"
                         VerticalAlignment="Center"
                         Text="Запускать свёрнутым в трей"/>
-                    <ToggleButton
-                        Grid.Column="2"
-                        Margin="12,0,0,0"
-                        IsChecked="{Binding Automation.IsStartInTrayEnabled}"
-                        Style="{StaticResource SwitchToggleStyle}"/>
                 </Grid>
-            </ContentControl>
+            </ToggleButton>
 
-            <ContentControl Cursor="Hand" MouseLeftButtonUp="OnRowClick" Style="{StaticResource RowStyle}">
+            <ToggleButton IsChecked="{Binding Automation.IsAutostartEnabled}" Style="{StaticResource SwitchRowStyle}">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition/>
-                        <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <Path
-                        Data="M12,3 L12,12 M7,6.5 A8,8 0 1 0 17,6.5"
-                        Style="{StaticResource IconStyle}"/>
+                    <Path Data="M12,3 L12,12 M7,6.5 A8,8 0 1 0 17,6.5" Style="{StaticResource IconStyle}"/>
                     <TextBlock
                         Grid.Column="1"
                         VerticalAlignment="Center"
                         Text="Запускать вместе с Windows"/>
-                    <ToggleButton
-                        Grid.Column="2"
-                        Margin="12,0,0,0"
-                        IsChecked="{Binding Automation.IsAutostartEnabled}"
-                        Style="{StaticResource SwitchToggleStyle}"/>
                 </Grid>
-            </ContentControl>
+            </ToggleButton>
         </StackPanel>
     </Border>
 

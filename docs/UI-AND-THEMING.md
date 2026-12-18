@@ -4,7 +4,7 @@
 
 ## Главное окно и секции
 
-`MainWindow` имеет фиксированные пропорции и не масштабируется пользователем (`ResizeMode="CanMinimize"`). В `MainWindow.OnSourceInitialized` через `SetWindowLong` удаляются флаги `WS_MINIMIZEBOX` и `WS_MAXIMIZEBOX`, поэтому в заголовке остаётся только кнопка закрытия (сворачивание и закрытие всё равно прячут окно в трей).
+`MainWindow` имеет фиксированные пропорции и не масштабируется пользователем (`ResizeMode="CanMinimize"`). В `WindowService.OnSourceInitialized` через `SetWindowLong` удаляются флаги `WS_MINIMIZEBOX` и `WS_MAXIMIZEBOX`, поэтому в заголовке остаётся только кнопка закрытия (сворачивание и закрытие всё равно прячут окно в трей).
 
 Содержимое окна разделено на три пользовательских контрола (`Views/Controls/`):
 
@@ -26,7 +26,7 @@
 - Словари ресурсов тем лежат в `Views/Themes/Light.xaml` и `Views/Themes/Dark.xaml` (ключи `Theme.*`). Общие неявные стили контролов находятся в `Views/Themes/Controls.xaml` (подключён в `App.xaml`) и используют исключительно `DynamicResource Theme.*`.
 - Анимации кнопок реализованы через полупрозрачные оверлеи (`HoverBd`, `PressBd`, `CheckedBd`) с анимацией `Opacity`, чтобы не анимировать общие кисти словаря темы.
 - При первом запуске (без файла конфигурации) `ConfigService` определяет системную тему через `ThemeDetector.IsSystemDark()`.
-- `ThemeService` при старте и при получении `ThemeChangedMessage` подменяет словарь темы в `Application.Current.Resources.MergedDictionaries`, пересчитывает альфа-канал полупрозрачных панелей (`ApplyPanelOpacity`: `Theme.Surface` — `PanelOpacity%`, `Theme.Header` — `PanelOpacity% * 0.85`) и вызывает `MainWindow.ApplyBackdrop(isDark)`.
+- `ThemeService` при старте и при получении `ThemeChangedMessage` подменяет словарь темы в `Application.Current.Resources.MergedDictionaries`, пересчитывает альфа-канал полупрозрачных панелей (`ApplyPanelOpacity`: `Theme.Surface` — `PanelOpacity%`, `Theme.Header` — `PanelOpacity% * 0.85`) и вызывает `WindowBackdrop.Apply(mainWindow, isDark)`.
 - `WindowBackdrop.Apply` обращается к `dwmapi.dll`:
   - устанавливает атрибут `DWMWA_USE_IMMERSIVE_DARK_MODE` (`20`);
   - пытается включить акриловый материал `DWMWA_SYSTEMBACKDROP_TYPE` (`38`) со значением `3` (`BackdropAcrylic`) и расширяет рамку через `DwmExtendFrameIntoClientArea` (`Margins = -1`).

@@ -1,6 +1,6 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using HDDStopper.Services;
 
-using HDDStopper.Services;
+using Microsoft.Extensions.Logging;
 
 namespace HDDStopper.Hosts;
 

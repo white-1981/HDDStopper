@@ -1,13 +1,14 @@
 using System;
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
 
 namespace HDDStopper.Views.Windows;
 
 /// <summary>Тёмный заголовок и акриловый фон окна через DWM (Windows 11 22H2+; на старых системах остаётся обычный вид).</summary>
-internal static class WindowBackdrop
+public static class WindowBackdrop
 {
     private const int UseImmersiveDarkMode = 20;
     private const int SystemBackdropType = 38;
@@ -25,8 +26,16 @@ internal static class WindowBackdrop
     [DllImport("dwmapi.dll")]
     private static extern int DwmExtendFrameIntoClientArea(IntPtr hwnd, ref Margins margins);
 
-    /// <returns><c>true</c>, если акрил включён и фон окна нужно сделать прозрачным.</returns>
-    public static bool Apply(Window window, bool isDark)
+    /// <summary>Тёмный заголовок и акрил; без поддержки системой остаётся сплошной фон темы.</summary>
+    public static void Apply(Window window, bool isDark)
+    {
+        if (TryApplyAcrylic(window, isDark))
+            window.Background = Brushes.Transparent;
+        else
+            window.SetResourceReference(Control.BackgroundProperty, "Theme.Window");
+    }
+
+    private static bool TryApplyAcrylic(Window window, bool isDark)
     {
         var handle = new WindowInteropHelper(window).EnsureHandle();
 
@@ -42,8 +51,7 @@ internal static class WindowBackdrop
             return false;
 
         var source = HwndSource.FromHwnd(handle);
-        if (source?.CompositionTarget is not null)
-            source.CompositionTarget.BackgroundColor = Colors.Transparent;
+        source?.CompositionTarget?.BackgroundColor = Colors.Transparent;
         return true;
     }
 }

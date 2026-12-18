@@ -1,7 +1,9 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Interop;
 
 using CommunityToolkit.Mvvm.Messaging;
 
@@ -20,6 +22,16 @@ public class WindowService(
     MainWindowViewModel mainWindowViewModel,
     MainWindow mainWindow) : IRecipient<ConfirmRequestMessage>, IRecipient<StartInTrayChangedMessage>, IDisposable
 {
+    private const int GwlStyle = -16;
+    private const int WsMinimizeBox = 0x20000;
+    private const int WsMaximizeBox = 0x10000;
+
+    [DllImport("user32.dll", EntryPoint = "GetWindowLong")]
+    private static extern int GetWindowLong(IntPtr hwnd, int index);
+
+    [DllImport("user32.dll", EntryPoint = "SetWindowLong")]
+    private static extern int SetWindowLong(IntPtr hwnd, int index, int value);
+
     private bool _isExiting;
 
     public void Receive(StartInTrayChangedMessage message) => config.IsStartInTray = message.IsEnabled;
@@ -67,6 +79,7 @@ public class WindowService(
         mainWindow.Width = config.Width;
         mainWindow.Height = config.Height;
         mainWindow.DataContext = mainWindowViewModel;
+        mainWindow.SourceInitialized += OnSourceInitialized;
         mainWindow.Closing += OnClosing;
         mainWindow.StateChanged += OnStateChanged;
         Application.Current.SessionEnding += (_, _) => _isExiting = true;
@@ -74,6 +87,14 @@ public class WindowService(
         // В трей стартуем по настройке или с аргументом (так запускает автозапуск)
         if (!config.IsStartInTray && !Environment.GetCommandLineArgs().Contains(AppConstants.TrayArgument))
             mainWindow.Show();
+    }
+
+    // Скрыть только «развернуть» нельзя: Windows показывает кнопки сворачивания и разворачивания парой.
+    // Закрытие и так прячет окно в трей, поэтому убираем обе — остаётся только «закрыть»
+    private void OnSourceInitialized(object sender, EventArgs e)
+    {
+        var handle = new WindowInteropHelper(mainWindow).Handle;
+        SetWindowLong(handle, GwlStyle, GetWindowLong(handle, GwlStyle) & ~(WsMinimizeBox | WsMaximizeBox));
     }
 
     // Окно не масштабируется и не максимизируется, поэтому свёрнутое — это просто «спрятать в трей»
